@@ -1,0 +1,30 @@
+{
+  "_comment": "Hook entries that wire agentmd lint into Claude Code. Copy the entries below into your project's .claude/settings.json, merging with any existing hooks arrays. State files live in /tmp/agentmd-lint-*-<project-hash> so multiple projects don't collide.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "_comment": "Touch the agentmd sentinel on any .md edit. Hash makes it project-local.",
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_response.filePath // empty'); echo \"$f\" | grep -qE '\\.md$' && touch /tmp/agentmd-lint-pending-$(printf '%s' \"$PWD\" | shasum -a 256 | cut -c1-12); exit 0",
+            "statusMessage": "Marking agentmd lint as pending"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "_comment": "Run agentmd lint when its sentinel was touched this turn.",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".agentmd/tools/stop-hook.sh",
+            "statusMessage": "Running agentmd lint"
+          }
+        ]
+      }
+    ]
+  }
+}

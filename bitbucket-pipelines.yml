@@ -1,0 +1,15 @@
+image: python:3.12
+
+pipelines:
+  default:
+    - step:
+        name: agentmd self-lint (AM.* on all markdown)
+        script:
+          - python3 .agentmd/tools/lint.py . --strict
+  tags:
+    'v*':
+      - step:
+          name: tag release verification
+          script:
+            - python3 .agentmd/tools/lint.py . --strict
+            - echo "Tagged release $BITBUCKET_TAG verified."

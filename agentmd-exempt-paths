@@ -1,0 +1,6 @@
+# Paths exempt from agentmd lint at the platform-repo level.
+# One entry per line; `#` comments allowed; entries are paths or globs.
+
+# Historical brainstorming archive — preserved as evidence of design evolution.
+# These predate the AM.* rules in their current form and are not modified.
+docs/historical/**/*.md

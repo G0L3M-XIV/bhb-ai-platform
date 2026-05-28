@@ -1,0 +1,24 @@
+# Architectural Decision Records
+
+Numbered, immutable records of architectural decisions for the BHB AI platform. Each ADR captures the context, the decision, and the consequences. ADRs are append-only — to revise a decision, write a new ADR that supersedes the previous one.
+
+| # | Title | Status |
+|---|---|---|
+| [0001](0001-polyrepo-over-monorepo.md) | Polyrepo over monorepo | Accepted |
+| [0002](0002-git-tag-distribution-for-v1.md) | Git-tag distribution for v1 | Accepted |
+| [0003](0003-fargate-not-agentcore-as-runtime.md) | Fargate not AgentCore as runtime | Accepted |
+| [0004](0004-separate-databases-per-product-warehouse-via-athena.md) | Separate databases per product, Athena warehouse | Accepted |
+| [0005](0005-bedrock-for-models-knowledge-base-guardrails.md) | Bedrock for models, Knowledge Base, Guardrails | Accepted |
+| [0006](0006-identity-operator-and-scope-no-credentials.md) | Identity: Operator and Scope, no credentials | Accepted |
+| [0007](0007-pii-filter-strategy-redact-and-keep.md) | PII filter strategy: redact and keep | Accepted |
+| [0008](0008-observability-otel-adot-x-ray-amp-cw-amg.md) | Observability stack: OTel + ADOT + X-Ray + AMP + CloudWatch + AMG | Accepted |
+| [0009](0009-firehose-s3-parquet-athena-for-audit.md) | Firehose → S3 (Parquet) → Athena audit pipeline | Accepted |
+| [0010](0010-metric-cardinality-discipline.md) | Metric cardinality discipline | Accepted |
+| [0011](0011-cross-repo-spec-references.md) | Cross-repo spec references convention | Accepted |
+| [0012](0012-bitbucket-first-gitlab-later.md) | Bitbucket-first, GitLab-later | Accepted |
+| [0013](0013-agentmd-as-separate-project.md) | agentmd as separate project | Accepted |
+| [0014](0014-single-vendor-bedrock-for-agent-assist.md) | Single-vendor Bedrock for agent-assist | Accepted |
+
+## Adding a new ADR
+
+Pick the next number, copy the shape of any existing ADR (frontmatter + Status / Context / Decision / Consequences / References sections, each with an italic TLDR), and add a row to this index. Do not edit accepted ADRs except to add a `Supersedes` reference once a follow-up ADR exists.

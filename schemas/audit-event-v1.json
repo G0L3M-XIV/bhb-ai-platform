@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bhb-ai.internal/schemas/audit-event-v1.json",
+  "title": "AuditEvent v1",
+  "description": "Canonical event shape for the BHB AI audit subsystem. Every product validates every audit event against this schema before write. Identity uses the operator/scope axes from ai-base 03-identity.md. Free-form text fields end in '_redacted' and have been passed through PiiFilter.scrub before serialization.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "source_package",
+    "timestamp",
+    "trace_id",
+    "operator_kind",
+    "operator_id",
+    "scope_instance_id",
+    "scope_api_key"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique id for this audit event."
+    },
+    "event_type": {
+      "type": "string",
+      "description": "Dot-separated event type; ai-base catalog plus product-specific extensions (e.g., 'tool.executed', 'hitl.opened', 'booking.completed', 'agent_assist.composed')."
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "source_package": {
+      "type": "string",
+      "enum": ["bhb_assistant", "agent_assist", "ai_base"],
+      "description": "Which product package emitted the event."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "OTel trace id; joins the audit event to traces/logs/metrics for the same turn."
+    },
+    "operator_kind": {
+      "type": "string",
+      "enum": ["customer_user", "support_agent", "service"],
+      "description": "The principal driving the AI system on this request."
+    },
+    "operator_id": {
+      "type": "string",
+      "description": "For customer_user: the BHB users_id (per-instance, paired with operator_instance_id). For support_agent: the BHB staff id (global). For service: the service id (global)."
+    },
+    "operator_instance_id": {
+      "type": ["string", "null"],
+      "description": "Required iff operator_kind == 'customer_user' (because users_id is per-instance). Null for support_agent and service."
+    },
+    "scope_instance_id": {
+      "type": "string",
+      "description": "The instance the customer (scope) belongs to."
+    },
+    "scope_api_key": {
+      "type": "string",
+      "description": "The globally-unique BHB customer key. The isolation key for tenant data."
+    },
+    "conversation_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "action_run_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "correlation": {
+      "type": "object",
+      "description": "Optional structured correlation handles (gate_id, tool_call_id, run_step_id, ...).",
+      "additionalProperties": true
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-type-specific payload. Free-form text fields end in '_redacted' and have been scrubbed.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
