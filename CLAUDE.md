@@ -155,4 +155,27 @@ All other rules in this file are negotiable.
 *Project-specific rules added by the adopting project. Content between the project-extras markers below is preserved across agentmd syncs; everything else in this file is canonical agentmd content and is overwritten on sync.*
 
 <!-- project-extras:start -->
+
+*Rules specific to working in `bhb-ai-platform` (this meta-repo). Consumer products have their own §6 with the cross-cutting BHB AI rules; here the focus is on the integrity of standards, ADRs, schemas, and tooling.*
+
+### R6.A (ADR immutability)
+
+- ADRs in `adrs/` are **append-only**. Editing an accepted ADR is forbidden; a decision is changed by writing a new ADR that supersedes the prior one (and recording `supersedes:` / `superseded-by:` in frontmatter).
+- **Why:** decision history is the only audit trail for *why* the architecture is shaped this way; editing it destroys the trail.
+
+### R6.S (Schema versioning)
+
+- Cross-repo JSON Schemas under `schemas/` are versioned by filename (`audit-event-v1.json`, `audit-event-v2.json`, …). A breaking change is a new file, never an in-place edit to a published version.
+- **Why:** consumers pin to a schema version (or a platform tag that pins it); silent edits break consumers.
+
+### R6.T (Tooling stability)
+
+- Scripts in `tooling/` are consumed by sibling repos. Breaking changes require a platform tag bump and a CHANGELOG entry; flag-name changes are breaking.
+- **How to apply:** treat `sync-standards.sh`, `rewrite-spec-links.py`, and `ci/*.sh` as a public contract.
+
+### R6.V (Vendored standards drift)
+
+- `CLAUDE.md`, `.agentmd/`, and `docs/{logging,testing}-conventions.md` in this repo are vendored from [agentmd](../../agentmd/) at a pinned tag. Do not edit them directly here — fix upstream in agentmd, bump the pinned tag, and re-vendor via `.agentmd/install.sh`.
+- **Why:** edits here are silently overwritten on the next agentmd sync, masking the real fix.
+
 <!-- project-extras:end -->

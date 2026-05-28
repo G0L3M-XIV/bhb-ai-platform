@@ -44,3 +44,26 @@ Meta-repo for the BHB AI polyrepo. It holds **everything cross-product that is n
 1. Skim [`adrs/_INDEX.md`](adrs/_INDEX.md) for the list of decisions.
 2. Read [`standards/cross-repo-spec-references.md`](standards/cross-repo-spec-references.md) and [`standards/repo-partition-manifest.md`](standards/repo-partition-manifest.md) for cross-cutting conventions.
 3. Browse [`docs/historical/2026-05-05-bhb-assistent-design/`](docs/historical/2026-05-05-bhb-assistent-design/) only for design evolution context — these documents are superseded by the per-product specs in the other repos.
+
+## Domain context
+
+*Working in any of the BHB AI repos assumes familiarity with German bookkeeping / accounting terminology. This section names that assumption explicitly so a new contributor (or a Claude session) doesn't try to explain or re-derive standard vocabulary.*
+
+The BHB AI products are built **for** BuchhaltungsButler — a German accounting/bookkeeping SaaS — and **by** people fluent in its domain. Treat the following terms as known vocabulary; do not expand or explain them when they appear in specs, ADRs, or code:
+
+| Term | What it refers to |
+|---|---|
+| **Buchung** | A bookkeeping entry (a single journal posting). |
+| **Beleg** | A receipt / source document attached to a Buchung. |
+| **Belegerfassung** | Capturing / recording a Beleg into the books, typically with OCR + classification + posting. |
+| **Konto** | A bookkeeping account (in the chart-of-accounts sense — SKR03 / SKR04 in DE). |
+| **Mandant** | A "client" tenant in the accountant's sense — i.e., one of the bookkeeping firm's customers. |
+| **DATEV** | The dominant German accounting software / data-exchange standard; export/import compatibility is often required. |
+| **Mahnung / Mahnwesen** | A dunning notice / the dunning process for overdue invoices. |
+| **USt / UStVA** | Umsatzsteuer (VAT) / Umsatzsteuer-Voranmeldung (periodic VAT pre-return). |
+| **Jahresabschluss** | Year-end financial close — a multi-step, multi-day workflow. |
+| **SKR03 / SKR04** | The two standard German chart-of-accounts schemes. |
+
+Customer-facing strings are German; identifiers in code and docs use English (e.g., `BookingActionSubgraph`, not `BuchungAktionsteilgraph`) unless a German term is the canonical product name (e.g., "Belegerfassung-Batch" as a feature name).
+
+Region: EU data residency required (eu-central-1). Per [ADR-0005](adrs/0005-bedrock-for-models-knowledge-base-guardrails.md) and [ADR-0014](adrs/0014-single-vendor-bedrock-for-agent-assist.md), this drives the single-vendor-Bedrock choice.
