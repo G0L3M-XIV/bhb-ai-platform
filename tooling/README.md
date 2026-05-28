@@ -19,7 +19,7 @@ bash tooling/sync-standards.sh <consumer-repo-path>
 
 Behavior: copies files from this platform repo to the consumer, then runs the consumer's own `.agentmd/install.sh` to re-inject the §2 snippet between markers. v0.1.0 refuses to clobber non-empty `<!-- project-extras:start --> / <!-- project-extras:end -->` content; v0.2 will auto-preserve.
 
-The platform repo has itself vendored these files from [agentmd](https://bitbucket.org/<workspace>/agentmd/src/v0.1.0/) — see ADR-0013 for the *Model X* mediation rationale.
+The platform repo has itself vendored these files from [agentmd](https://bitbucket.org/buchhaltungsbutler/agentmd/src/v0.1.0/) — see ADR-0013 for the *Model X* mediation rationale.
 
 ## rewrite-spec-links.py
 

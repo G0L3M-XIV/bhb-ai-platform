@@ -40,6 +40,6 @@ The CLAUDE.md content is also itself project-agnostic (per analysis: only "the i
 
 *Related specs, conventions, and prior decisions.*
 
-- [agentmd repo](https://bitbucket.org/<workspace>/agentmd) (once pushed)
+- [agentmd repo](https://bitbucket.org/buchhaltungsbutler/agentmd) (once pushed)
 - [tooling/sync-standards.sh](../tooling/sync-standards.sh)
 - ADR-0001 (polyrepo)
