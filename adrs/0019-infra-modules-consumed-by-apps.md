@@ -16,7 +16,7 @@ Accepted.
 
 ## Context
 
-*ADR-0017 chose a manifest-reading model: apps declare needs in `deploy/infra-requirements.yaml`; `bhb-ai-infra/apps/<app>/` reads the manifest and provisions matching resources. On review the dependency direction is wrong — infra has to know about every app (fan-in). Adding a new app means modifying bhb-ai-infra; infra's Terraform needs the app manifests at apply time (either via git-clone or vendoring); the natural direction (apps depend on infra building blocks, not the reverse) is inverted.*
+*An earlier explored alternative had apps declare needs in a YAML manifest that bhb-ai-infra would read and provision against. The dependency direction is wrong — infra would have to know about every app (fan-in). Adding a new app means modifying bhb-ai-infra; infra's Terraform needs the app manifests at apply time (either via git-clone or vendoring); the natural direction (apps depend on infra building blocks, not the reverse) is inverted.*
 
 The fix is to make the infra repo a library, the same way `bhb-ai-base` is a library:
 
@@ -55,7 +55,6 @@ Components:
    - The app's CI runs `terraform plan` on PR (posted as PR artifact for SRE review) and `terraform apply` on merge (staging) / tag (prod).
 3. **Module versioning** — bhb-ai-infra publishes SemVer git tags. Apps pin a tag (e.g., `?ref=v0.2.0`). A module's input/output signature is the public API; signature changes are breaking and bump the SemVer major.
 4. **Env-var contract carries over unchanged** — the [runtime-environment-contract](../standards/runtime-environment-contract.md) still defines the interface between infra (now via env-level outputs) and apps (via Settings). What changes is *who renders the task definition* — the app's own Terraform, not a deploy.sh script reading infra outputs.
-5. **The infra-requirements.yaml manifest is removed**. The app's own Terraform is the declaration. The [`infra-requirements-manifest`](../standards/infra-requirements-manifest.md) standard is marked deprecated.
 
 ## Consequences
 
