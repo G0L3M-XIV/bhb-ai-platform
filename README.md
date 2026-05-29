@@ -37,6 +37,10 @@ Meta-repo for the BHB AI polyrepo. It holds **everything cross-product that is n
 
 `bhb-ai-platform` releases by SemVer git tags. A platform tag transitively pins an agentmd version (recorded in `standards/VENDORED.md` once that file lands). Updates are deliberate: bump the platform tag, consumers sync.
 
+## Current release plan
+
+*The cross-repo v0.2 execution plan (critical path, parallel tracks, coordination items, pre-work checklist) lives in [`docs/release-plan-v0.2.md`](docs/release-plan-v0.2.md). It's the entry point for understanding where the next release cycle goes and how the 7 repos coordinate.*
+
 ## Layout of decisions
 
 *Reading order for someone joining the platform.*
