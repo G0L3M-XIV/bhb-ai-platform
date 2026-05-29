@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bhb-ai.internal/schemas/kb-document-v1.json",
+  "title": "KB Document v1",
+  "description": "Canonical document shape emitted by every connector in bhb-ai-kb-pipeline. Bedrock Knowledge Base indexes objects of this shape from the per-(env, kb_id) S3 layout. PII handling mode is declared per document via the pii_policy field. The schema is the contract between the content team's per-source connectors and the AI team's indexing/retrieval layer. See ADR-0018.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "doc_id",
+    "kb_id",
+    "source",
+    "title",
+    "body",
+    "pii_policy",
+    "last_modified_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Canonical doc schema version. Bumped on breaking change; additive changes keep 1.0."
+    },
+    "doc_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+/[A-Za-z0-9_/.:-]+$",
+      "description": "Stable id across revisions. Convention: '<source-kind>/<native-id>' e.g., 'confluence/PROD/12345'. Source-kind matches source.kind."
+    },
+    "kb_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Which KB this document belongs to. One KB per content type, not per source (per ADR-0018). Examples: 'product-docs', 'ticket-history', 'bhb-domain-knowledge'."
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "system_id", "native_id"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Connector discriminator: confluence, notion, github-markdown, sharepoint, zendesk, etc."
+        },
+        "system_id": {
+          "type": "string",
+          "description": "Source-system identity (e.g., Confluence base URL, GitHub org/repo)."
+        },
+        "native_id": {
+          "type": "string",
+          "description": "Source-system's id for this document."
+        },
+        "revision": {
+          "type": ["string", "null"],
+          "description": "Source-system revision marker. Used for incremental sync and audit."
+        },
+        "url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "description": "Canonical citation URL back to the source. Returned with retrieve hits for user attribution."
+        }
+      },
+      "additionalProperties": false
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "description": "Primary content for embedding. Normalized markdown or plain text."
+    },
+    "sections": {
+      "type": "array",
+      "description": "Optional structural breakdown. Used as chunking hints when BKB supports section-aware chunking.",
+      "items": {
+        "type": "object",
+        "required": ["heading", "body"],
+        "properties": {
+          "heading": { "type": "string" },
+          "body": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Open-ended source-specific metadata; available as retrieve-time filters and citation context. Examples: labels, language, audience, confidence_tier. When pii_policy is 'tag_based', metadata.contains_pii is set by the connector after running the PII filter in audit mode.",
+      "additionalProperties": true
+    },
+    "pii_policy": {
+      "type": "string",
+      "enum": ["filter_at_connector", "tag_based", "trusted_internal"],
+      "description": "Per ADR-0018: 'filter_at_connector' — PII removed before S3 write, raw text not stored; 'tag_based' — raw stored, metadata.contains_pii set, consumer adds retrieve-time filter; 'trusted_internal' — raw stored, filter runs in audit mode to spot misclassification but does not redact."
+    },
+    "last_modified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retention": {
+      "type": "object",
+      "description": "Optional retention controls. Used for content with time-bound validity.",
+      "properties": {
+        "keep_until": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

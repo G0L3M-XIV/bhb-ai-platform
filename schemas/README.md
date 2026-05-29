@@ -20,6 +20,19 @@ The schema is consumed by:
 
 Version evolution: additive changes within `v1` keep the file name; breaking changes ship as `audit-event-v2.json` and bump every producer's `schema_version` field in lockstep.
 
+## kb-document-v1.json
+
+*The canonical document shape every connector in bhb-ai-kb-pipeline emits to S3; Bedrock Knowledge Base indexes the S3 layout from there. PII handling mode is per-document via the pii_policy enum.*
+
+The schema is consumed by:
+
+- **Producers** (connectors in `bhb-ai-kb-pipeline`) — per-source connectors validate their normalized output against this schema before writing the S3 object; failures land in `_quarantine/` for content-team inspection.
+- **Consumers** (Bedrock Knowledge Base ingestion + downstream retrieval) — BKB reads `docs/<source-kind>/<native-id>.json` objects and chunks/embeds the `body` + `sections`; retrieval results carry `metadata` + `source.url` for citation.
+
+Version evolution: additive changes within v1 keep the file name (e.g., new optional metadata fields); breaking changes (a renamed required field, a removed enum value, a semantic change to `pii_policy` modes) ship as `kb-document-v2.json` with a coordinated connector + consumer migration.
+
+Defined in [ADR-0018](../adrs/0018-kb-pipeline-normalized-s3-substrate.md).
+
 ## Future schemas
 
 *Other cross-product contracts land here as they emerge.*

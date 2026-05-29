@@ -18,6 +18,10 @@ Numbered, immutable records of architectural decisions for the BHB AI platform. 
 | [0012](0012-bitbucket-first-gitlab-later.md) | Bitbucket-first, GitLab-later | Accepted |
 | [0013](0013-agentmd-as-separate-project.md) | agentmd as separate project | Accepted |
 | [0014](0014-single-vendor-bedrock-for-agent-assist.md) | Single-vendor Bedrock for agent-assist | Accepted |
+| [0015](0015-three-environment-docker-topology.md) | Three-environment Docker topology with provider-seam swap | Accepted |
+| [0016](0016-llm-provider-portability.md) | LLM provider portability via capability-typed protocol | Accepted |
+| [0017](0017-infra-repo-separate-from-apps.md) | Infra repo separate from app repos; env-var contract as interface | Accepted |
+| [0018](0018-kb-pipeline-normalized-s3-substrate.md) | KB pipeline normalized S3 substrate with custom connectors | Accepted |
 
 ## Adding a new ADR
 
