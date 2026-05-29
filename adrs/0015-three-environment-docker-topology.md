@@ -39,7 +39,7 @@ Five rules govern the topology:
 
 Supporting choices:
 
-- **IaC**: Terraform, in a new repo `bhb-ai-infra` — see [ADR-0017](0017-infra-repo-separate-from-apps.md).
+- **IaC**: Terraform, in a new repo `bhb-ai-infra` — see [ADR-0019](0019-infra-modules-consumed-by-apps.md).
 - **Region**: `eu-central-1` only for v1, per EU residency and ADR-0014. Multi-region is a future ADR.
 - **Cost containment in the shared account**: separate ALBs per env (the small $ is worth the blast-radius reduction); Fargate Spot for staging tasks; NAT *Instance* (not Gateway) for staging; smaller RDS instance class for staging; lifecycle of staging S3 audit data to Glacier at 30 days.
 - **Bedrock model access** is account-level — usable for both envs today; the new account must request access independently when split.
@@ -49,7 +49,7 @@ Supporting choices:
 *Apps depend on ai-base Protocols; ai-base v0.2 must ship cloud and local adapters; the migration to two accounts is a planned event with a clear runbook, not a rewrite.*
 
 - **ai-base v0.2 becomes the gating release.** Provider Protocols, cloud adapters, and local adapters all have to ship before Docker delivers value. The roadmap promotes v0.2 to "next release on the critical path."
-- **Apps grow a deploy surface**: `Dockerfile`, `compose.local.yml`, `deploy/task-definition.tpl.json`, `deploy/infra-requirements.yaml` (per ADR-0017). The work lands in v0.2 alongside the FastAPI scaffolding.
+- **Apps grow a deploy surface**: `Dockerfile`, `compose.local.yml`, and `deploy/terraform/main.tf` calling bhb-ai-infra modules at a pinned tag (per ADR-0019). The work lands in v0.2 alongside the FastAPI scaffolding.
 - **Configuration is one place** — the `Settings` schema in ai-base. New env vars require a coordinated PR to ai-base, the runtime-environment-contract standard, and the infra Terraform outputs.
 - **The future account migration is a known, scoped event**: roughly half a day of SRE-fluent work with a runbook, instead of weeks of accidental re-architecture. The discipline cost of the single-account state (per-env names, separate VPCs, separate state) must keep being paid.
 - **Bedrock TPM/RPM quotas are shared today.** Staging traffic competes with production for capacity in the single account; quota raises must consider both. After the account split, quotas separate.
@@ -65,6 +65,6 @@ Supporting choices:
 - ADR-0005 — Bedrock for models, Knowledge Base, Guardrails
 - ADR-0014 — Single-vendor Bedrock for agent-assist
 - ADR-0016 — LLM provider portability via capability-typed protocol
-- ADR-0017 — Infra repo separate from app repos
+- ADR-0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag
 - [`standards/runtime-environment-contract.md`](../standards/runtime-environment-contract.md)
 - ai-base [`07-local-stack-and-providers.md`](../../bhb-ai-base/docs/specs/2026-05-27-ai-base-design/07-local-stack-and-providers.md) (local-checkout path)

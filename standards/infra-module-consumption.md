@@ -1,7 +1,7 @@
 ---
 name: Infra module consumption contract
 summary: How bhb-ai-infra publishes reusable Terraform modules and how consumer apps (bhb-assistant, bhb-agent-assist, bhb-ai-kb-pipeline) consume them. Modules are SemVer-tagged; apps pin a tag via the Terraform module source URL; the module's input/output signature is the versioned public API.
-scope: Every BHB AI product service or pipeline that provisions AWS resources via bhb-ai-infra modules. Replaces the deprecated infra-requirements-manifest contract from ADR-0017.
+scope: Every BHB AI product service or pipeline that provisions AWS resources via bhb-ai-infra modules.
 tags: [standard, terraform, modules, semver, consumption, infra]
 ---
 
@@ -131,8 +131,8 @@ data "terraform_remote_state" "env" {
 
 The remote state outputs (VPC id, subnet ids, cluster ARN, ALB ARN, KB ids, etc.) become inputs to the modules.
 
-## Migration from the prior model
+## Migration from prior designs
 
-*The ADR-0017 manifest model never shipped a runnable Terraform; the migration is documentation-only.*
+*An earlier interface design was never shipped as runnable Terraform; no live-resource migration is needed.*
 
-The prior model (`infra-requirements.yaml` + `bhb-ai-infra/apps/<app>/`) was design-only in v0.1.0. The switch to ADR-0019 changes the design before any Terraform was written. No live-resource migration is needed.
+The current contract (module consumption per ADR-0019) is what v0.2 will ship. Earlier explored designs existed only as documentation in v0.1.0.

@@ -25,7 +25,7 @@ This document assumes that path. Two alternatives — archive this repo + four f
 
 ## Identity of each target repo
 
-*One line each on what each repo is and whether it deploys. Rows 5 and 6 were added after the initial four-way split per ADR-0017 and ADR-0018 respectively; the manifest below covers only the original four-way partition of the working-tree.*
+*One line each on what each repo is and whether it deploys. Rows 5 and 6 were added after the initial four-way split (bhb-ai-infra per ADR-0019, bhb-ai-kb-pipeline per ADR-0018); the manifest below covers only the original four-way partition of the working tree.*
 
 | Repo | Role | Deployed? | Added |
 |---|---|---|---|
@@ -33,7 +33,7 @@ This document assumes that path. Two alternatives — archive this repo + four f
 | `bhb-ai-base` | Python library: provider ports, BHB gateway, identity, observability, framework primitives. Distributed via SemVer git tags. | No (library). | initial split |
 | `bhb-assistant` | Customer-facing chat + guided booking. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
 | `bhb-agent-assist` | Support-side ticket drafting. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
-| `bhb-ai-infra` | Terraform IaC for the three-environment topology (ADR-0015). Env-level resources + reusable modules consumed by apps from their own deploy/terraform/ at a pinned tag per ADR-0019 (which supersedes the original manifest-reading approach from ADR-0017). | No (IaC). | ADR-0017 → ADR-0019 |
+| `bhb-ai-infra` | Terraform IaC for the three-environment topology (ADR-0015). Env-level resources + reusable modules consumed by apps from their own deploy/terraform/ at a pinned tag per ADR-0019. | No (IaC). | ADR-0019 |
 | `bhb-ai-kb-pipeline` | KB ingestion pipeline. Per-source connectors normalize content into kb-document-v1.json on S3; Bedrock KB indexes from there. | No (Lambda runtime, code). | ADR-0018 |
 
 ## Partition by current source path

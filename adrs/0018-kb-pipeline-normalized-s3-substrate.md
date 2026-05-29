@@ -57,6 +57,6 @@ Eight choices:
 - ADR-0007 — PII filter strategy: redact and keep
 - ADR-0014 — Single-vendor Bedrock for agent-assist (the M6b re-tune driver)
 - ADR-0015 — Three-environment Docker topology
-- ADR-0017 — Infra repo separate from app repos
+- ADR-0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag
 - [`schemas/kb-document-v1.json`](../schemas/kb-document-v1.json)
 - bhb-agent-assist [`03-retrieval-and-m6b.md`](../../bhb-agent-assist/docs/specs/2026-05-27-agent-assist-design/03-retrieval-and-m6b.md) — M6b re-tune motivation
