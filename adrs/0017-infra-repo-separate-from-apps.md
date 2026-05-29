@@ -8,6 +8,10 @@ superseded-by: 0019-infra-modules-consumed-by-apps.md
 
 # ADR 0017 — Infra repo separate from app repos; env-var contract as interface
 
+> [!WARNING]
+> **This ADR is SUPERSEDED by [ADR-0019](0019-infra-modules-consumed-by-apps.md).**
+> The model described below is preserved as decision history only. **Do not implement against this ADR.** Read ADR-0019 for the current architecture (modules-consumed-by-apps, with a clean app → infra dependency direction).
+
 ## Status
 
 *Superseded by [ADR-0019](0019-infra-modules-consumed-by-apps.md), 2026-05-29.*

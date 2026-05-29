@@ -9,6 +9,9 @@ superseded-by: infra-module-consumption.md
 
 # infra-requirements.yaml manifest schema (DEPRECATED)
 
+> [!WARNING]
+> **This standard is DEPRECATED.** It documented a manifest-reading interface that was superseded before any code shipped. **Do not author against this file.** The current contract is in [`infra-module-consumption.md`](infra-module-consumption.md) per [ADR-0019](../adrs/0019-infra-modules-consumed-by-apps.md).
+
 ## Status
 
 *Deprecated 2026-05-29. Superseded by [`infra-module-consumption.md`](infra-module-consumption.md) per [ADR-0019](../adrs/0019-infra-modules-consumed-by-apps.md).*
