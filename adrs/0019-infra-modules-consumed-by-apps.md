@@ -3,7 +3,6 @@ name: ADR 0019 — Infra repo publishes Terraform modules; apps consume them at 
 summary: Supersedes ADR-0017 — flips the dependency direction. bhb-ai-infra publishes reusable Terraform modules (SemVer-tagged) and provisions only env-level resources. Each app owns deploy/terraform/ that consumes infra modules from its own repo. The infra-requirements.yaml manifest is removed; the app's Terraform IS the declaration. Same direction as bhb-ai-base library consumption.
 scope: Where Terraform code lives, who runs apply for which resources, and how apps depend on infra modules. Replaces the manifest-reading model.
 tags: [adr, infra, terraform, modules, semver, fan-out, supersedes-adr-0017]
-supersedes: ../docs/historical/superseded-adrs/0017-infra-repo-separate-from-apps.md
 ---
 
 # ADR 0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag

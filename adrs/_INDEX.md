@@ -26,3 +26,11 @@ Numbered, immutable records of architectural decisions for the BHB AI platform. 
 ## Adding a new ADR
 
 Pick the next number, copy the shape of any existing ADR (frontmatter + Status / Context / Decision / Consequences / References sections, each with an italic TLDR), and add a row to this index. Do not edit accepted ADRs except to add a `Supersedes` reference once a follow-up ADR exists.
+
+## Superseded decisions
+
+*ADRs that were accepted and later superseded. Names are preserved here so the lineage is discoverable from the natural index lookup; original content lives in git history only. Treat these as historic — they are NOT current decisions.*
+
+| # | Title | Superseded by | Find the original content |
+|---|---|---|---|
+| 0017 | Infra repo separate from app repos; manifest-reading interface | [ADR-0019](0019-infra-modules-consumed-by-apps.md) | `git log --all -p -- adrs/0017-infra-repo-separate-from-apps.md` |

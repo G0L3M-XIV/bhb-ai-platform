@@ -9,3 +9,11 @@ Cross-product conventions authored in the platform meta-repo. Consumers referenc
 | [runtime-environment-contract.md](runtime-environment-contract.md) | Canonical list of env vars BHB AI services consume at startup; the typed interface between bhb-ai-infra Terraform outputs (env-level) + app Terraform locals (app-level) and ai-base's Settings schema per ADR-0019. |
 | [infra-module-consumption.md](infra-module-consumption.md) | How bhb-ai-infra publishes reusable Terraform modules (SemVer-tagged) and how consumer apps pin and consume them in their own deploy/terraform/. Replaces the deprecated infra-requirements-manifest standard per ADR-0019. |
 | [bitbucket-pipelines-ci-secrets.md](bitbucket-pipelines-ci-secrets.md) | How CI authenticates to clone the bhb-ai-base git+ssh:// pin — Pipelines SSH keys, per-consumer deploy keys on bhb-ai-base, BuildKit --mount=type=ssh for Docker builds, HTTPS-with-app-password fallback, rotation cadence. |
+
+## Superseded standards
+
+*Standards that were deprecated before any consumer code shipped. Names are preserved here so the lineage is discoverable; original content lives in git history only.*
+
+| Name | Superseded by | Find the original content |
+|---|---|---|
+| `infra-requirements-manifest.md` | [`infra-module-consumption.md`](infra-module-consumption.md) | `git log --all -p -- standards/infra-requirements-manifest.md` |
