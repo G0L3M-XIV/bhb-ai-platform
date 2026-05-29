@@ -23,7 +23,7 @@ The fix is to make the infra repo a library, the same way `bhb-ai-base` is a lib
 - `bhb-ai-base` ships Python code consumed by apps via `pip install bhb-ai-base @ git+ssh://...@v0.1.0`. Direction: app → library.
 - `bhb-ai-infra` should ship Terraform code consumed by apps via `module "ecs_service" { source = "git::ssh://...//modules/ecs-service?ref=v0.2.0" }`. Direction: app → modules.
 
-ADR-0017's instinct (apps don't write Terraform; infra owns all apply) sacrificed dependency cleanliness for app-team simplicity. The trade-off was wrong — basic Terraform fluency in app teams is a small cost; the fan-in dependency is a large cost.
+The alternative's instinct (apps don't write Terraform; infra owns all apply) sacrificed dependency cleanliness for app-team simplicity. The trade-off was wrong — basic Terraform fluency in app teams is a small cost; the fan-in dependency is a large cost.
 
 ## Decision
 
