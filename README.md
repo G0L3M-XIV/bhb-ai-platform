@@ -15,7 +15,7 @@ Meta-repo for the BHB AI polyrepo. It holds **everything cross-product that is n
 
 | Directory | Contents |
 |---|---|
-| `CLAUDE.md` + `.agentmd/` + `docs/logging-conventions.md` + `docs/testing-conventions.md` | Vendored from [agentmd](../agentmd/) at the pinned tag (currently `v0.1.0`). Source of truth for project rules and the AM.* doc format. |
+| `CLAUDE.md` + `.agentmd/` + `docs/logging-conventions.md` + `docs/testing-conventions.md` | Vendored from [agentmd](https://bitbucket.org/buchhaltungsbutler/agentmd/src/v0.1.0/) at the pinned tag (currently `v0.1.0`). Source of truth for project rules and the AM.* doc format. |
 | `standards/` | Cross-product conventions authored here (cross-repo references, the partition manifest). |
 | `adrs/` | Architectural Decision Records — one file per decision; immutable history of why the platform is shaped this way. |
 | `schemas/` | Versioned JSON Schemas for cross-product contracts (e.g., the canonical `AuditEvent`). |

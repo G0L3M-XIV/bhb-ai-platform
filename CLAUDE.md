@@ -175,7 +175,7 @@ All other rules in this file are negotiable.
 
 ### R6.V (Vendored standards drift)
 
-- `CLAUDE.md`, `.agentmd/`, and `docs/{logging,testing}-conventions.md` in this repo are vendored from [agentmd](../../agentmd/) at a pinned tag. Do not edit them directly here — fix upstream in agentmd, bump the pinned tag, and re-vendor via `.agentmd/install.sh`.
+- `CLAUDE.md`, `.agentmd/`, and `docs/{logging,testing}-conventions.md` in this repo are vendored from [agentmd](https://bitbucket.org/buchhaltungsbutler/agentmd/src/v0.1.0/) at a pinned tag. Do not edit them directly here — fix upstream in agentmd, bump the pinned tag, and re-vendor via `.agentmd/install.sh`.
 - **Why:** edits here are silently overwritten on the next agentmd sync, masking the real fix.
 
 <!-- project-extras:end -->

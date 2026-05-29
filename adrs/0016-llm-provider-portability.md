@@ -49,7 +49,7 @@ Components:
 - **Provider swap surface = one env var.** `BHB_AI_LLM_PROVIDER=bedrock|ollama|mock`. Picking `ollama` today fails immediately at startup, not three layers deep.
 - **Prompts cost more to author** because vendor-specific tricks are off-limits to the agent code. The cost is paid against the discipline of capability flags + contract tests.
 - **The contract test pack is non-trivial work** — about a day of effort per adapter — but it is the only mechanism that keeps "B is a config flip" honest. Without it, drift accumulates silently.
-- **Embeddings get the same treatment** (`EmbeddingsProvider`, `EmbeddingsCapabilities`) — see [01-providers](../../bhb-ai-base/docs/specs/2026-05-27-ai-base-design/01-providers.md). Same swap discipline applies.
+- **Embeddings get the same treatment** (`EmbeddingsProvider`, `EmbeddingsCapabilities`) — see [01-providers](https://bitbucket.org/buchhaltungsbutler/bhb-ai-base/src/v0.1.0/docs/specs/2026-05-27-ai-base-design/01-providers.md). Same swap discipline applies.
 - **Profile-name registry is product-shared.** New profiles require a PR to ai-base.
 - **`OllamaLlm` is a stub, not a vacuum.** The Protocol shape, the capability flags, and the contract tests are committed. The day a cost alarm fires, implementing the adapter is bounded work behind an already-honest contract.
 
@@ -60,5 +60,5 @@ Components:
 - ADR-0005 — Bedrock for models, Knowledge Base, Guardrails
 - ADR-0014 — Single-vendor Bedrock for agent-assist
 - ADR-0015 — Three-environment Docker topology
-- ai-base [`01-providers.md`](../../bhb-ai-base/docs/specs/2026-05-27-ai-base-design/01-providers.md) (local-checkout path)
-- ai-base [`07-local-stack-and-providers.md`](../../bhb-ai-base/docs/specs/2026-05-27-ai-base-design/07-local-stack-and-providers.md) (local-checkout path)
+- ai-base [`01-providers.md`](https://bitbucket.org/buchhaltungsbutler/bhb-ai-base/src/v0.1.0/docs/specs/2026-05-27-ai-base-design/01-providers.md)
+- ai-base [`07-local-stack-and-providers.md`](https://bitbucket.org/buchhaltungsbutler/bhb-ai-base/src/v0.1.0/docs/specs/2026-05-27-ai-base-design/07-local-stack-and-providers.md)

@@ -59,4 +59,4 @@ Eight choices:
 - ADR-0015 — Three-environment Docker topology
 - ADR-0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag
 - [`schemas/kb-document-v1.json`](../schemas/kb-document-v1.json)
-- bhb-agent-assist [`03-retrieval-and-m6b.md`](../../bhb-agent-assist/docs/specs/2026-05-27-agent-assist-design/03-retrieval-and-m6b.md) — M6b re-tune motivation
+- bhb-agent-assist [`03-retrieval-and-m6b.md`](https://bitbucket.org/buchhaltungsbutler/bhb-agent-assist/src/v0.1.0/docs/specs/2026-05-27-agent-assist-design/03-retrieval-and-m6b.md) — M6b re-tune motivation

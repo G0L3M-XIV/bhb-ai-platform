@@ -67,4 +67,4 @@ Supporting choices:
 - ADR-0016 — LLM provider portability via capability-typed protocol
 - ADR-0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag
 - [`standards/runtime-environment-contract.md`](../standards/runtime-environment-contract.md)
-- ai-base [`07-local-stack-and-providers.md`](../../bhb-ai-base/docs/specs/2026-05-27-ai-base-design/07-local-stack-and-providers.md) (local-checkout path)
+- ai-base [`07-local-stack-and-providers.md`](https://bitbucket.org/buchhaltungsbutler/bhb-ai-base/src/v0.1.0/docs/specs/2026-05-27-ai-base-design/07-local-stack-and-providers.md)
