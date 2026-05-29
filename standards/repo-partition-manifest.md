@@ -25,14 +25,16 @@ This document assumes that path. Two alternatives — archive this repo + four f
 
 ## Identity of each target repo
 
-*One line each on what each repo is and whether it deploys.*
+*One line each on what each repo is and whether it deploys. Rows 5 and 6 were added after the initial four-way split per ADR-0017 and ADR-0018 respectively; the manifest below covers only the original four-way partition of the working-tree.*
 
-| Repo | Role | Deployed? |
-|---|---|---|
-| `bhb-ai-platform` | Meta-repo: standards, ADRs, schemas, CI scripts, IaC, tooling, dashboards, link-rewrite tool, historical spec archive. | No (governance + tooling). |
-| `bhb-ai-base` | Python library: provider ports, BHB gateway, identity, observability, framework primitives. Distributed via SemVer git tags. | No (library). |
-| `bhb-assistant` | Customer-facing chat + guided booking. FastAPI service. | Yes — own Fargate service, own RDS. |
-| `bhb-agent-assist` | Support-side ticket drafting. FastAPI service. | Yes — own Fargate service, own RDS. |
+| Repo | Role | Deployed? | Added |
+|---|---|---|---|
+| `bhb-ai-platform` | Meta-repo: standards, ADRs, schemas, CI scripts, tooling, dashboards, link-rewrite tool, historical spec archive. | No (governance + tooling). | initial split |
+| `bhb-ai-base` | Python library: provider ports, BHB gateway, identity, observability, framework primitives. Distributed via SemVer git tags. | No (library). | initial split |
+| `bhb-assistant` | Customer-facing chat + guided booking. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
+| `bhb-agent-assist` | Support-side ticket drafting. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
+| `bhb-ai-infra` | Terraform IaC for the three-environment topology (ADR-0015). Modules, per-env tfvars, per-app glue reading deploy/infra-requirements.yaml. | No (IaC). | ADR-0017 |
+| `bhb-ai-kb-pipeline` | KB ingestion pipeline. Per-source connectors normalize content into kb-document-v1.json on S3; Bedrock KB indexes from there. | No (Lambda runtime, code). | ADR-0018 |
 
 ## Partition by current source path
 
