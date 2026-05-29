@@ -1,15 +1,19 @@
 ---
 name: Runtime environment contract
-summary: Canonical list of environment variables that BHB AI services consume at startup. Infra (bhb-ai-infra) produces them as Terraform outputs; apps (bhb-assistant, bhb-agent-assist) consume them via an ai-base Settings schema. The contract is the single coupling point between infra and apps per ADR-0017.
+summary: Canonical list of environment variables that BHB AI services consume at startup. Infra (bhb-ai-infra) produces env-level outputs (KB ids, audit Firehose name, ALB DNS, etc.); apps' own deploy/terraform/ consumes infra modules and renders the task definition with these values; ai-base Settings reads them at boot. The contract is the typed boundary between infra modules / env outputs and the app's runtime per ADR-0019.
 scope: Every BHB AI product service deployed via Docker. Defines the env-var interface between Terraform (producer) and ai-base Settings (consumer).
 tags: [standard, runtime, environment, configuration, env-vars, terraform, ai-base, settings, infra-contract]
 ---
 
 # Runtime environment contract
 
-This standard defines the canonical list of environment variables that BHB AI product services consume at startup. It is the contract between `bhb-ai-infra` (which produces these variables as Terraform outputs and injects them into the ECS task definition) and `bhb-ai-base` (whose `Settings` schema reads them).
+This standard defines the canonical list of environment variables that BHB AI product services consume at startup. The variables flow through three layers:
 
-Per [ADR-0017](../adrs/0017-infra-repo-separate-from-apps.md), this contract is the *only* coupling between infra and apps. New variables require a coordinated PR to this document, the ai-base `Settings` schema, and the Terraform outputs in `bhb-ai-infra`. CI for the platform repo lints that the names align across the three sources.
+- **Env-level outputs** — `bhb-ai-infra/environments/<env>/outputs.tf` exposes shared values (KB ids, audit Firehose name, ALB DNS, AMP endpoint, …). These are read by every app's Terraform in that env.
+- **App-level Terraform** — each app's `deploy/terraform/main.tf` consumes infra modules + env-level remote state; renders the ECS task definition; injects env vars (some from env outputs, some from app config, some from Secrets Manager).
+- **App boot** — the container starts; `ai-base.config.Settings` reads the env vars; the app runs.
+
+Per [ADR-0019](../adrs/0019-infra-modules-consumed-by-apps.md), this contract is the typed boundary. New variables require a coordinated change in three places: the ai-base `Settings` schema, this document, and either an env-level Terraform output (in `bhb-ai-infra/environments/<env>/`) or an app-level Terraform value (in the app's `deploy/terraform/`). CI for the platform repo lints that the names align.
 
 ## Naming convention
 

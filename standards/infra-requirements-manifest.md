@@ -1,125 +1,32 @@
 ---
-name: infra-requirements.yaml manifest schema
-summary: YAML schema that BHB AI product app repos use to declare their infrastructure dependencies — new S3 buckets, additional IAM policy statements, additional Secrets Manager entries, additional ECR repos. bhb-ai-infra reads each app's manifest and implements the declared resources in Terraform.
-scope: deploy/infra-requirements.yaml files in bhb-assistant, bhb-agent-assist, and future BHB AI product service repos.
-tags: [standard, infra-requirements, manifest, declarative, yaml, terraform-glue, polyrepo]
+name: infra-requirements.yaml manifest schema (DEPRECATED)
+summary: DEPRECATED — the manifest-reading model from ADR-0017 has been superseded by the module-consumption model in ADR-0019. Apps no longer declare infrastructure needs in deploy/infra-requirements.yaml; they own deploy/terraform/ that consumes bhb-ai-infra's reusable modules directly. The new contract is documented in standards/infra-module-consumption.md.
+scope: Historical only. This standard is preserved as decision-history; do not author new content here.
+tags: [standard, deprecated, infra-requirements, manifest, superseded]
+deprecated: true
+superseded-by: infra-module-consumption.md
 ---
 
-# infra-requirements.yaml manifest schema
+# infra-requirements.yaml manifest schema (DEPRECATED)
 
-Per [ADR-0017](../adrs/0017-infra-repo-separate-from-apps.md), app repos do not import Terraform modules. Instead, each app declares its infrastructure needs in `deploy/infra-requirements.yaml`. `bhb-ai-infra` reads each app's manifest and provisions the declared resources via Terraform modules. The app's "infra surface" is self-documenting in the app repo; the implementation lives once in infra.
+## Status
 
-## Manifest top-level shape
+*Deprecated 2026-05-29. Superseded by [`infra-module-consumption.md`](infra-module-consumption.md) per [ADR-0019](../adrs/0019-infra-modules-consumed-by-apps.md).*
 
-*A list of `needs`, each typed by `kind` and shaped per kind.*
+This standard documented the manifest-reading interface between consumer apps and `bhb-ai-infra` under [ADR-0017](../adrs/0017-infra-repo-separate-from-apps.md). The model was: apps declare resource needs in `deploy/infra-requirements.yaml`; `bhb-ai-infra/apps/<app>/main.tf` read each manifest and provisioned the matching resources.
 
-```yaml
-# bhb-assistant/deploy/infra-requirements.yaml
-version: 1
-app: bhb-assistant
-needs:
-  - kind: s3-bucket
-    name: domain-knowledge-source
-    purpose: KB source corpus for the bhb-assistant front-door RAG.
-    encryption: aes256
-    versioning: enabled
-    lifecycle:
-      transition_to_glacier_days: 90
+[ADR-0019](../adrs/0019-infra-modules-consumed-by-apps.md) inverted the dependency direction: `bhb-ai-infra` now publishes reusable Terraform modules at SemVer git tags; each app's `deploy/terraform/main.tf` consumes them with a pinned `?ref=<tag>` source. The manifest is unnecessary — the app's own Terraform is the declaration.
 
-  - kind: iam-statement
-    purpose: Invoke Claude foundation models on Bedrock for agent code.
-    effect: allow
-    actions:
-      - bedrock:InvokeModel
-      - bedrock:InvokeModelWithResponseStream
-    resources:
-      - arn:aws:bedrock:eu-central-1::foundation-model/anthropic.claude-*
+## What replaced this
 
-  - kind: secrets-manager-entry
-    name: bhb-api-credentials
-    purpose: Outbound BHB API token (transport auth, injected at infrastructure boundary).
-    description: API token for the BHB backend; rotated quarterly.
+*Pointers to current docs.*
 
-  - kind: ecr-repo
-    name: bhb-assistant
-    immutable_tags: true
-    scan_on_push: true
-```
+- The decision and rationale: [ADR-0019 — Infra repo publishes Terraform modules; apps consume them at pinned tag](../adrs/0019-infra-modules-consumed-by-apps.md).
+- How modules are versioned and consumed: [`infra-module-consumption.md`](infra-module-consumption.md).
+- The env-var contract (unchanged): [`runtime-environment-contract.md`](runtime-environment-contract.md).
 
-## Required top-level fields
+## Why this file is preserved
 
-*Every manifest declares these.*
+*Decision-history. The manifest design is part of the audit trail of how the infra architecture evolved.*
 
-- `version` — integer; the manifest schema version (currently `1`).
-- `app` — string; the app's name matching the consumer repo (`bhb-assistant`, `bhb-agent-assist`).
-- `needs` — list of need declarations.
-
-## Supported need kinds
-
-*The set is small and grows by ADR; not every AWS resource is allowed as a declarable need.*
-
-### `kind: s3-bucket`
-
-*Per-app S3 bucket. Lifecycle, encryption, versioning are declarable.*
-
-Required: `name` (suffix; full name becomes `bhb-ai-<env>-<app>-<name>`), `purpose`.
-Optional: `encryption` (`aes256` / `kms`), `versioning` (`enabled` / `disabled`), `lifecycle` (transition rules, expiration), `public_access_block` (defaults to all-blocked).
-
-### `kind: iam-statement`
-
-*Additional IAM policy statement attached to the app's task role.*
-
-Required: `purpose`, `effect` (`allow` / `deny`), `actions`, `resources`.
-Optional: `conditions` (IAM condition map).
-
-### `kind: secrets-manager-entry`
-
-*Creates a Secrets Manager entry slot. Values are populated out-of-band (humans / rotation hooks), never in this manifest.*
-
-Required: `name` (suffix), `purpose`, `description`.
-Optional: `automatic_rotation` (`{enabled: true, days: 90}` — provisions a rotation Lambda placeholder; the rotation logic is implementation-time work).
-
-### `kind: ecr-repo`
-
-*Container registry for the app's image. Usually one per app per env.*
-
-Required: `name`.
-Optional: `immutable_tags` (default `true`), `scan_on_push` (default `true`), `lifecycle` (retain last N images).
-
-### `kind: rds-extension`
-
-*Adds a Postgres extension (e.g., `pgvector`) to the app's RDS instance. The instance itself is provisioned by infra by default; this declares extensions needed.*
-
-Required: `extension` (e.g., `pgvector`, `pg_trgm`).
-
-## Lifecycle: how needs become resources
-
-*App declares; infra implements; manifest is the long-lived contract.*
-
-1. App author adds an entry to `deploy/infra-requirements.yaml` in the same PR as the code change that requires it. The PR description references the new need.
-2. The app PR merges. CI does not yet provision the resource.
-3. An infra PR in `bhb-ai-infra` reads the updated manifest, instantiates the matching Terraform module, and merges. `terraform plan` is posted in the PR; an SRE-fluent reviewer approves.
-4. Infra apply runs. The new resource appears. Its outputs become available via the env-var contract per [`runtime-environment-contract.md`](runtime-environment-contract.md).
-5. The app deploy reads the new env var.
-
-Ordering between steps 2 and 4 means there is a window where the app's code references a not-yet-provisioned resource. CI for the app should not block on the resource existing; staging deploy may fail until the infra apply lands. This is intentional — the manifest is the contract that *will* hold, not the contract that holds at every minute.
-
-## Lifecycle: removing a need
-
-*Mark removed; infra destroys after one release cycle.*
-
-- Remove the entry from `infra-requirements.yaml`.
-- Add a `removed:` section listing recently-removed needs (with date and reason) — gives infra a clear signal to destroy the resource.
-- Infra apply destroys the resource. The `removed:` entry is purged from a subsequent manifest version after the destroy is confirmed.
-
-## What is NOT declarable in this manifest
-
-*Some infra concerns are global to the env and not app-declared.*
-
-- VPC, subnets, NAT, ALB — env-shared infrastructure; lives directly in infra's per-env tfvars.
-- ECS cluster — env-shared.
-- RDS instance (size, AZs) — env-shared; the app declares extensions only.
-- IAM roles themselves — infra creates them; apps declare statements that attach to them.
-- Bedrock model access — account-level; not app-scoped.
-
-If an app needs something not in the supported kinds, the path is an ADR that extends the schema — not a manifest workaround.
+Standards files are not strictly append-only (only ADRs are, per platform `CLAUDE.md` §6 R6.A). The original manifest schema content is preserved in git history. This file's current content is a redirect to the superseding standard so external references (links from old PRs, conversations, dashboards) resolve to a meaningful destination instead of a 404.

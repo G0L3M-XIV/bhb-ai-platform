@@ -1,17 +1,18 @@
 ---
 name: ADR 0017 — Infra repo separate from app repos; env-var contract as interface
-summary: AWS Terraform lives in a new repo bhb-ai-infra, separate from the product app repos. The interface is a typed runtime environment contract — infra outputs become app env vars at deploy time; apps declare new infra needs via deploy/infra-requirements.yaml that bhb-ai-infra implements.
+summary: AWS Terraform lives in a new repo bhb-ai-infra, separate from the product app repos. The interface is a typed runtime environment contract — infra outputs become app env vars at deploy time; apps declare new infra needs via deploy/infra-requirements.yaml that bhb-ai-infra implements. Superseded by ADR-0019 (modules-consumed-by-apps).
 scope: Where the BHB AI Terraform lives, how it interfaces with app code, and how new infrastructure needs propagate from apps to infra.
-tags: [adr, infra, terraform, polyrepo, env-var-contract, infra-requirements-manifest, separation-of-concerns]
+tags: [adr, infra, terraform, polyrepo, env-var-contract, infra-requirements-manifest, separation-of-concerns, superseded]
+superseded-by: 0019-infra-modules-consumed-by-apps.md
 ---
 
 # ADR 0017 — Infra repo separate from app repos; env-var contract as interface
 
 ## Status
 
-*Accepted, 2026-05-29.*
+*Superseded by [ADR-0019](0019-infra-modules-consumed-by-apps.md), 2026-05-29.*
 
-Accepted.
+Superseded. The "apps declare needs in `infra-requirements.yaml`; infra reads and provisions" model has been replaced by the module-consumption model (apps own `deploy/terraform/` calling infra modules at a pinned tag). See ADR-0019 for the current decision and rationale; this file remains for decision-history per the ADR immutability rule.
 
 ## Context
 

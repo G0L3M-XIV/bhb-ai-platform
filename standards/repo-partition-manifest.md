@@ -33,7 +33,7 @@ This document assumes that path. Two alternatives — archive this repo + four f
 | `bhb-ai-base` | Python library: provider ports, BHB gateway, identity, observability, framework primitives. Distributed via SemVer git tags. | No (library). | initial split |
 | `bhb-assistant` | Customer-facing chat + guided booking. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
 | `bhb-agent-assist` | Support-side ticket drafting. FastAPI service. | Yes — own Fargate service, own RDS. | initial split |
-| `bhb-ai-infra` | Terraform IaC for the three-environment topology (ADR-0015). Modules, per-env tfvars, per-app glue reading deploy/infra-requirements.yaml. | No (IaC). | ADR-0017 |
+| `bhb-ai-infra` | Terraform IaC for the three-environment topology (ADR-0015). Env-level resources + reusable modules consumed by apps from their own deploy/terraform/ at a pinned tag per ADR-0019 (which supersedes the original manifest-reading approach from ADR-0017). | No (IaC). | ADR-0017 → ADR-0019 |
 | `bhb-ai-kb-pipeline` | KB ingestion pipeline. Per-source connectors normalize content into kb-document-v1.json on S3; Bedrock KB indexes from there. | No (Lambda runtime, code). | ADR-0018 |
 
 ## Partition by current source path
